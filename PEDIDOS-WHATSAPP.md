@@ -3,7 +3,7 @@
 Ao clicar em “COMPRAR”, o cliente vê a foto, o nome e o preço do produto e preenche nome e endereço em um formulário. Ao continuar, o WhatsApp abre com os dados do pedido e um link para a foto. A forma de pagamento é combinada diretamente na conversa.
 
 - Loja: `https://diogosilvacostadias2010-cmyk.github.io/norte-rio-outlet/`
-- WhatsApp: `https://wa.me/5521968403362`
+- WhatsApp: `https://wa.me/5521974379887`
 
 O formulário não envia nem salva dados no servidor; as informações são incluídas na mensagem para a loja no WhatsApp. O cliente confirma disponibilidade, entrega e forma de pagamento diretamente com a loja. O site não processa pagamentos.
 

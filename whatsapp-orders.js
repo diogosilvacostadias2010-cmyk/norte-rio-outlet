@@ -1,5 +1,5 @@
 (() => {
-    const whatsappNumber = "5521968403362";
+    const whatsappNumber = "5521974379887";
     const previewDialog = document.querySelector(".product-preview-dialog");
     const previewImage = document.querySelector(".product-preview-image");
     const previewName = document.querySelector(".product-preview-name");
