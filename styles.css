@@ -155,23 +155,14 @@ nav a:hover,
 
 .hero {
     min-height: 620px;
-    display: flex;
-    align-items: center;
-    padding: 70px 9%;
+    display: block;
+    padding: 0;
     position: relative;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(20, 17, 13, 0.85),
-            rgba(20, 17, 13, 0.18)
-        ),
-        url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85")
-        center 35% / cover no-repeat;
-}
-
-.hero-content {
-    max-width: 760px;
-    color: var(--branco);
+    background-color: var(--bege);
+    background-image: url("assets/norte-rio-outlet-logo.png");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
 }
 
 .hero-tag {
@@ -490,13 +481,14 @@ nav a:hover,
     width: 100%;
     height: 290px;
     display: block;
-    object-fit: cover;
-    background: var(--areia);
-    transition: transform 0.5s ease;
+    object-fit: contain;
+    background: #f1eee7;
+    cursor: zoom-in;
+    transition: none;
 }
 
 .produto:hover img {
-    transform: scale(1.025);
+    transform: none;
 }
 
 .produto-info {
@@ -547,6 +539,60 @@ nav a:hover,
 }
 
 /* FORMULÁRIO DO PEDIDO */
+
+.product-preview-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(248, 245, 239, 0.98);
+}
+
+.product-preview-dialog::backdrop {
+    background: rgba(23, 22, 19, 0.82);
+}
+
+.product-preview-close {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--borda);
+    background: var(--offwhite);
+    color: var(--preto);
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.product-preview-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 70px 24px 24px;
+}
+
+.product-preview-image {
+    width: 100%;
+    height: calc(100dvh - 140px);
+    max-width: 900px;
+    object-fit: contain;
+}
+
+.product-preview-name {
+    max-width: 900px;
+    text-align: center;
+    font-size: clamp(14px, 3vw, 20px);
+}
 
 .order-dialog {
     width: min(660px, calc(100vw - 32px));

@@ -1,5 +1,9 @@
 (() => {
     const whatsappNumber = "5521968403362";
+    const previewDialog = document.querySelector(".product-preview-dialog");
+    const previewImage = document.querySelector(".product-preview-image");
+    const previewName = document.querySelector(".product-preview-name");
+    const previewClose = document.querySelector(".product-preview-close");
     const orderDialog = document.querySelector(".order-dialog");
     const orderForm = document.querySelector(".order-form");
     const orderImage = document.querySelector(".order-product-image");
@@ -14,6 +18,43 @@
     }
 
     let selectedProduct = null;
+
+    if (previewDialog && previewImage && previewName && previewClose) {
+        document.querySelectorAll(".produto").forEach((product) => {
+            const image = product.querySelector("img");
+            const name = product.querySelector("h3");
+
+            if (!image || !name) {
+                return;
+            }
+
+            image.tabIndex = 0;
+            image.setAttribute("role", "button");
+            image.setAttribute("aria-label", `Ampliar imagem de ${name.textContent.trim()}`);
+
+            const openPreview = () => {
+                previewImage.src = image.currentSrc || image.src;
+                previewImage.alt = name.textContent.trim();
+                previewName.textContent = name.textContent.trim();
+                previewDialog.showModal();
+            };
+
+            image.addEventListener("click", openPreview);
+            image.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openPreview();
+                }
+            });
+        });
+
+        previewClose.addEventListener("click", () => previewDialog.close());
+        previewDialog.addEventListener("click", (event) => {
+            if (event.target === previewDialog) {
+                previewDialog.close();
+            }
+        });
+    }
 
     document.querySelectorAll(".produto").forEach((product) => {
         const button = product.querySelector(".comprar");
@@ -63,7 +104,7 @@
         const value = (name) => String(formData.get(name) || "").trim();
         const complement = value("complement");
         const message = [
-            "Olá! Quero fazer este pedido na FILA Store:",
+            "Olá! Quero fazer este pedido na NORTE RIO OUTLET:",
             `Produto: ${selectedProduct.name}`,
             `Preço informado: ${selectedProduct.price}`,
             `Foto do produto: ${selectedProduct.imageUrl}`,
